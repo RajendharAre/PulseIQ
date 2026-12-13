@@ -328,3 +328,7 @@ Full plan: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Built as an end-to-end reference implementation of applied ML engineering: data validation, calibrated modelling,
 explainability, production API design, testing gates, containerisation and a usable clinical interface.
+
+
+## Team 
+- I am Lokesh Contributed this project in data analysis and some part of modelling.
