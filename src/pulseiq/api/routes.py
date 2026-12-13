@@ -244,8 +244,12 @@ async def predict_batch(request: Request) -> dict:
 
 @router.get("/predictions", tags=["inference"])
 def list_predictions(request: Request, limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0),
-                     risk_band: str | None = Query(None, pattern="^(low|moderate|high)$")) -> dict:
-    return request.app.state.storage.list_predictions(limit=limit, offset=offset, risk_band=risk_band)
+                     risk_band: str | None = Query(None, pattern="^(low|moderate|high)$"),
+                     patient_code: str | None = Query(None, max_length=64)) -> dict:
+    patient_code = patient_code.strip() if patient_code and patient_code.strip() else None
+    return request.app.state.storage.list_predictions(
+        limit=limit, offset=offset, risk_band=risk_band, patient_code=patient_code
+    )
 
 
 @router.get("/predictions/{prediction_id}", tags=["inference"])

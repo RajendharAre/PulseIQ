@@ -159,6 +159,45 @@ def test_list_and_filter_predictions(client, sample_features):
     assert all(i["risk_band"] == "high" for i in bands["items"])
 
 
+def test_patient_code_search_is_case_insensitive_paginated_and_combinable(client, sample_features):
+    for patient_code in ("REF-ALPHA-1", "REF-BETA-2", "REF-ALPHA-3"):
+        response = client.post(
+            "/api/v1/predict",
+            json={"patient_code": patient_code, "features": sample_features},
+        )
+        assert response.status_code == 201
+
+    matching = client.get("/api/v1/predictions", params={"patient_code": "alpha"}).json()
+    assert matching["total"] == 2
+    assert {item["patient_code"] for item in matching["items"]} == {"REF-ALPHA-1", "REF-ALPHA-3"}
+
+    page = client.get(
+        "/api/v1/predictions",
+        params={"patient_code": "ALPHA", "limit": 1, "offset": 1},
+    ).json()
+    assert page["total"] == 2
+    assert len(page["items"]) == 1
+
+    filtered = client.get(
+        "/api/v1/predictions",
+        params={"patient_code": "alpha", "risk_band": matching["items"][0]["risk_band"]},
+    ).json()
+    assert filtered["total"] == 2
+
+    no_matches = client.get(
+        "/api/v1/predictions", params={"patient_code": "not-found"}
+    ).json()
+    assert no_matches == {"total": 0, "items": []}
+
+
+def test_patient_code_search_ignores_blank_values_and_rejects_long_values(client, sample_features):
+    client.post("/api/v1/predict", json={"patient_code": "REF-1", "features": sample_features})
+    all_records = client.get("/api/v1/predictions").json()
+    blank_search = client.get("/api/v1/predictions", params={"patient_code": "  "}).json()
+    assert blank_search["total"] == all_records["total"]
+    assert client.get("/api/v1/predictions", params={"patient_code": "x" * 65}).status_code == 422
+
+
 def test_analytics_summary_counts(client, sample_features):
     client.post("/api/v1/predict", json={"features": sample_features})
     s = client.get("/api/v1/analytics/summary").json()

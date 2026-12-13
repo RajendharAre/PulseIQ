@@ -10,28 +10,50 @@ const PAGE_SIZE = 15;
 
 export default function Patients() {
   const [band, setBand] = useState("");
+  const [patientCode, setPatientCode] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [offset, setOffset] = useState(0);
   const [selectedId, setSelectedId] = useState(null);
-  const list = useAsync(
-    () => api.predictions({ limit: PAGE_SIZE, offset, ...(band ? { risk_band: band } : {}) }),
-    [band, offset]
-  );
+  useEffect(() => {
+    const timer = setTimeout(() => setSearchTerm(patientCode.trim()), 250);
+    return () => clearTimeout(timer);
+  }, [patientCode]);
 
-  useEffect(() => setOffset(0), [band]);
+  const list = useAsync(
+    () => api.predictions({ limit: PAGE_SIZE, offset, riskBand: band, patientCode: searchTerm }),
+    [band, offset, searchTerm]
+  );
 
   const total = list.data?.total ?? 0;
   const from = total ? offset + 1 : 0;
   const to = Math.min(offset + PAGE_SIZE, total);
+  const hasFilters = Boolean(band || searchTerm);
 
   return (
     <>
       <Card
+        className="predictions-card"
         title="Assessments"
         note="Every prediction is stored with its inputs, probability, threshold and model version for audit."
         action={
-          <div className="toolbar">
+          <div className="predictions-filters">
+            <input
+              className="input predictions-search"
+              type="search"
+              aria-label="Search patient reference"
+              placeholder="Search patient ref"
+              maxLength={64}
+              value={patientCode}
+              onChange={(e) => {
+                setPatientCode(e.target.value);
+                setOffset(0);
+              }}
+            />
             <select className="select" aria-label="Filter by risk band" value={band}
-                    onChange={(e) => setBand(e.target.value)} style={{ width: 180 }}>
+                    onChange={(e) => {
+                      setBand(e.target.value);
+                      setOffset(0);
+                    }}>
               <option value="">All risk bands</option>
               <option value="high">High risk</option>
               <option value="moderate">Moderate risk</option>
@@ -43,7 +65,11 @@ export default function Patients() {
         {list.loading && <Skeleton lines={5} />}
         {list.error && <Alert tone="danger">{list.error.message}</Alert>}
         {list.data && list.data.items.length === 0 && (
-          <Empty title="No assessments yet">Run one from “Assess risk” and it will appear here.</Empty>
+          <Empty title={hasFilters ? "No matching assessments" : "No assessments yet"}>
+            {hasFilters
+              ? "Try a different patient reference or risk band, or clear the active filters."
+              : "Run one from “Assess risk” and it will appear here."}
+          </Empty>
         )}
         {list.data && list.data.items.length > 0 && (
           <>

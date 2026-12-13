@@ -1,4 +1,6 @@
 /** Thin API client. Base URL is empty in dev (Vite proxies /api); set VITE_API_URL for production. */
+import { buildPredictionQuery } from "./predictionQuery.js";
+
 const BASE = import.meta.env.VITE_API_URL ?? "";
 const API_KEY = import.meta.env.VITE_API_KEY;
 
@@ -53,7 +55,7 @@ export const api = {
       body: csv,
       headers: { "Content-Type": "text/csv" },
     }),
-  predictions: (params) => request(`/predictions?${new URLSearchParams(params)}`),
+  predictions: (params) => request(`/predictions?${buildPredictionQuery(params)}`),
   prediction: (id) => request(`/predictions/${id}`),
   analytics: (days = 14) => request(`/analytics/summary?days=${days}`),
 };

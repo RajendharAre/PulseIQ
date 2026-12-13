@@ -71,10 +71,21 @@ class Storage:
             out["explanation"] = json.loads(row["explanation_json"])
         return out
 
-    def list_predictions(self, limit: int = 50, offset: int = 0, risk_band: str | None = None) -> dict:
-        where, params = "", []
+    def list_predictions(
+        self,
+        limit: int = 50,
+        offset: int = 0,
+        risk_band: str | None = None,
+        patient_code: str | None = None,
+    ) -> dict:
+        conditions, params = [], []
         if risk_band:
-            where, params = "WHERE risk_band = ?", [risk_band]
+            conditions.append("risk_band = ?")
+            params.append(risk_band)
+        if patient_code:
+            conditions.append("instr(lower(COALESCE(patient_code, '')), lower(?)) > 0")
+            params.append(patient_code)
+        where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
         with self._connect() as conn:
             total = conn.execute(f"SELECT COUNT(*) FROM predictions {where}", params).fetchone()[0]
             rows = conn.execute(

@@ -92,8 +92,10 @@ input values, prediction, risk band, probability, assessment ID, and any validat
 results CSV while preserving invalid rows.
 
 ### GET /predictions
-Query: `limit` (1–200, default 50), `offset` (default 0), `risk_band` (`low`, `moderate`, `high`).
-Returns `{"total": N, "items": [...]}`, newest first.
+Query: `limit` (1–200, default 50), `offset` (default 0), `risk_band` (`low`, `moderate`, `high`), and optional
+`patient_code` (up to 64 characters). Patient-code search is case-insensitive substring matching across all stored
+records, combined with the risk-band filter before pagination. Returns `{"total": N, "items": [...]}`, newest first;
+`total` reflects the active filters.
 
 ### GET /predictions/{id}
 Full record including `features` and `explanation`. `404` if unknown.

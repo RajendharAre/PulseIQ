@@ -197,6 +197,9 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .error-text { color: var(--band-high); font-size: 13px; font-weight: 550; }
 
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.predictions-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.predictions-search { width: 220px; }
+.predictions-filters .select { width: 180px; }
 
 /* ---------- alerts, states ---------- */
 .alert { border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; border: 1px solid; }
@@ -281,4 +284,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .batch-summary span { font-size: 10px; }
   .batch-summary strong { font-size: 18px; }
   .batch-actions { align-items: stretch; flex-direction: column; }
+  .predictions-card .card-header { flex-direction: column; }
+  .predictions-filters { width: 100%; }
+  .predictions-search, .predictions-filters .select { flex: 1 1 160px; width: auto; }
 }
