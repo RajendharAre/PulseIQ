@@ -332,3 +332,4 @@ explainability, production API design, testing gates, containerisation and a usa
 
 ## Team 
 - I am Lokesh Contributed this project in data analysis and some part of modelling.
+- I am Prakash from Data Science, and I have been working on modelling and improving the Accuracy scores, till now we built a simple face - looking forward for more contribution to the project.
