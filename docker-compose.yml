@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    image: pulseiq-api:1.0.0
+    environment:
+      PULSEIQ_CORS_ORIGINS: http://localhost:8080
+      # Set a real secret in production and pass it to the dashboard build as VITE_API_KEY.
+      PULSEIQ_API_KEY: ${PULSEIQ_API_KEY:-}
+    volumes:
+      - pulseiq-data:/app/var
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    image: pulseiq-web:1.0.0
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  pulseiq-data:

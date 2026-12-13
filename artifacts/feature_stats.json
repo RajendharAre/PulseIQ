@@ -1,0 +1,182 @@
+{
+  "mean radius": {
+    "min": 6.981,
+    "max": 28.11,
+    "mean": 14.166076923076924,
+    "median": 13.34
+  },
+  "mean texture": {
+    "min": 9.71,
+    "max": 39.28,
+    "mean": 19.417692307692306,
+    "median": 18.9
+  },
+  "mean perimeter": {
+    "min": 43.79,
+    "max": 188.5,
+    "mean": 92.21586813186812,
+    "median": 86.18
+  },
+  "mean area": {
+    "min": 143.5,
+    "max": 2501.0,
+    "mean": 659.5782417582418,
+    "median": 546.4
+  },
+  "mean smoothness": {
+    "min": 0.06251,
+    "max": 0.1634,
+    "mean": 0.09599294505494504,
+    "median": 0.09524
+  },
+  "mean compactness": {
+    "min": 0.01938,
+    "max": 0.3454,
+    "mean": 0.10383485714285715,
+    "median": 0.09228
+  },
+  "mean concavity": {
+    "min": 0.0,
+    "max": 0.4268,
+    "mean": 0.08918428285714286,
+    "median": 0.0594
+  },
+  "mean concave points": {
+    "min": 0.0,
+    "max": 0.2012,
+    "mean": 0.0490145978021978,
+    "median": 0.03334
+  },
+  "mean symmetry": {
+    "min": 0.106,
+    "max": 0.304,
+    "mean": 0.18149714285714286,
+    "median": 0.1799
+  },
+  "mean fractal dimension": {
+    "min": 0.05024,
+    "max": 0.09744,
+    "mean": 0.06271481318681318,
+    "median": 0.0613
+  },
+  "radius error": {
+    "min": 0.1115,
+    "max": 2.873,
+    "mean": 0.4111872527472527,
+    "median": 0.3274
+  },
+  "texture error": {
+    "min": 0.3602,
+    "max": 4.885,
+    "mean": 1.217881978021978,
+    "median": 1.139
+  },
+  "perimeter error": {
+    "min": 0.757,
+    "max": 21.98,
+    "mean": 2.9115687912087918,
+    "median": 2.31
+  },
+  "area error": {
+    "min": 6.802,
+    "max": 542.2,
+    "mean": 41.27910329670329,
+    "median": 24.87
+  },
+  "smoothness error": {
+    "min": 0.001713,
+    "max": 0.03113,
+    "mean": 0.006895252747252748,
+    "median": 0.006261
+  },
+  "compactness error": {
+    "min": 0.002252,
+    "max": 0.1064,
+    "mean": 0.025323432967032967,
+    "median": 0.02016
+  },
+  "concavity error": {
+    "min": 0.0,
+    "max": 0.396,
+    "mean": 0.03201755076923077,
+    "median": 0.02586
+  },
+  "concave points error": {
+    "min": 0.0,
+    "max": 0.05279,
+    "mean": 0.011690617582417583,
+    "median": 0.01091
+  },
+  "symmetry error": {
+    "min": 0.007882,
+    "max": 0.07895,
+    "mean": 0.0204266989010989,
+    "median": 0.0187
+  },
+  "fractal dimension error": {
+    "min": 0.0008948,
+    "max": 0.02984,
+    "mean": 0.003766038021978022,
+    "median": 0.003131
+  },
+  "worst radius": {
+    "min": 7.93,
+    "max": 36.04,
+    "mean": 16.351514285714288,
+    "median": 14.92
+  },
+  "worst texture": {
+    "min": 12.02,
+    "max": 49.54,
+    "mean": 25.90487912087912,
+    "median": 25.48
+  },
+  "worst perimeter": {
+    "min": 50.41,
+    "max": 251.2,
+    "mean": 107.86048351648353,
+    "median": 97.65
+  },
+  "worst area": {
+    "min": 185.2,
+    "max": 4254.0,
+    "mean": 890.5692307692308,
+    "median": 683.4
+  },
+  "worst smoothness": {
+    "min": 0.07117,
+    "max": 0.2226,
+    "mean": 0.13208303296703297,
+    "median": 0.1311
+  },
+  "worst compactness": {
+    "min": 0.02729,
+    "max": 1.058,
+    "mean": 0.25552947252747255,
+    "median": 0.2167
+  },
+  "worst concavity": {
+    "min": 0.0,
+    "max": 1.252,
+    "mean": 0.27516636703296704,
+    "median": 0.2298
+  },
+  "worst concave points": {
+    "min": 0.0,
+    "max": 0.291,
+    "mean": 0.11549070549450549,
+    "median": 0.101
+  },
+  "worst symmetry": {
+    "min": 0.1565,
+    "max": 0.6638,
+    "mean": 0.2913637362637363,
+    "median": 0.2823
+  },
+  "worst fractal dimension": {
+    "min": 0.05504,
+    "max": 0.2075,
+    "mean": 0.0841236923076923,
+    "median": 0.08009
+  }
+}

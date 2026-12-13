@@ -1,0 +1,152 @@
+[
+  {
+    "feature": "worst concavity",
+    "importance_mean": 0.007142857142857095,
+    "importance_std": 0.0024711033984483248
+  },
+  {
+    "feature": "worst texture",
+    "importance_mean": 0.0068121693121692695,
+    "importance_std": 0.0033306027280460703
+  },
+  {
+    "feature": "worst symmetry",
+    "importance_mean": 0.006779100529100468,
+    "importance_std": 0.0017945718983089032
+  },
+  {
+    "feature": "worst concave points",
+    "importance_mean": 0.0037037037037036423,
+    "importance_std": 0.0016587217201037546
+  },
+  {
+    "feature": "mean concave points",
+    "importance_mean": 0.0033399470899470483,
+    "importance_std": 0.0023074808233358893
+  },
+  {
+    "feature": "worst radius",
+    "importance_mean": 0.0029761904761904214,
+    "importance_std": 0.0017746571249998475
+  },
+  {
+    "feature": "mean concavity",
+    "importance_mean": 0.00297619047619041,
+    "importance_std": 0.0012548720873684206
+  },
+  {
+    "feature": "worst perimeter",
+    "importance_mean": 0.0020833333333332483,
+    "importance_std": 0.0013065308376414408
+  },
+  {
+    "feature": "worst smoothness",
+    "importance_mean": 0.0019510582010581201,
+    "importance_std": 0.0007007149504105964
+  },
+  {
+    "feature": "worst area",
+    "importance_mean": 0.0018187830687830253,
+    "importance_std": 0.0014508869688148458
+  },
+  {
+    "feature": "radius error",
+    "importance_mean": 0.0017195767195766543,
+    "importance_std": 0.0014699808710907749
+  },
+  {
+    "feature": "texture error",
+    "importance_mean": 0.0015211640211639343,
+    "importance_std": 0.0006309121702492834
+  },
+  {
+    "feature": "mean smoothness",
+    "importance_mean": 0.000992063492063433,
+    "importance_std": 0.0007540842758592383
+  },
+  {
+    "feature": "concave points error",
+    "importance_mean": 0.0009589947089946316,
+    "importance_std": 0.001223544973544974
+  },
+  {
+    "feature": "symmetry error",
+    "importance_mean": 0.0009259259259258191,
+    "importance_std": 0.00038564496659027216
+  },
+  {
+    "feature": "area error",
+    "importance_mean": 0.0008267195767195035,
+    "importance_std": 0.0010378541551901601
+  },
+  {
+    "feature": "mean radius",
+    "importance_mean": 0.0006283068783068391,
+    "importance_std": 0.0007888135212881266
+  },
+  {
+    "feature": "perimeter error",
+    "importance_mean": 0.0006283068783068391,
+    "importance_std": 0.000880524269556475
+  },
+  {
+    "feature": "mean perimeter",
+    "importance_mean": 0.0006283068783068168,
+    "importance_std": 0.0009050219698018335
+  },
+  {
+    "feature": "mean area",
+    "importance_mean": 0.0005621693121692584,
+    "importance_std": 0.0007691602744452937
+  },
+  {
+    "feature": "worst fractal dimension",
+    "importance_mean": 0.0005621693121692584,
+    "importance_std": 0.0002582754522455791
+  },
+  {
+    "feature": "compactness error",
+    "importance_mean": 0.0004960317460316665,
+    "importance_std": 0.0018247856694869676
+  },
+  {
+    "feature": "fractal dimension error",
+    "importance_mean": 0.0003306878306877814,
+    "importance_std": 0.001237320564409357
+  },
+  {
+    "feature": "mean symmetry",
+    "importance_mean": 0.0001984126984126422,
+    "importance_std": 0.0003968253968253954
+  },
+  {
+    "feature": "concavity error",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "worst compactness",
+    "importance_mean": -9.920634920637105e-05,
+    "importance_std": 0.00015154020155280586
+  },
+  {
+    "feature": "mean fractal dimension",
+    "importance_mean": -0.00016534391534394065,
+    "importance_std": 0.00030487911565123276
+  },
+  {
+    "feature": "smoothness error",
+    "importance_mean": -0.00016534391534399616,
+    "importance_std": 0.00042477620961195786
+  },
+  {
+    "feature": "mean compactness",
+    "importance_mean": -0.0007275132275132989,
+    "importance_std": 0.0006904964622295348
+  },
+  {
+    "feature": "mean texture",
+    "importance_mean": -0.0010251322751323344,
+    "importance_std": 0.0010607814108694145
+  }
+]
